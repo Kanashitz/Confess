@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROWSIE</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts for an elegant, romantic style -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom CSS for a dreamy, romantic background */
+        body {
+            background: linear-gradient(135deg, #fce1e4 0%, #f6e3f3 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            /* FIX: Align content to the START instead of center vertically. 
+               This ensures tall content starts near the top and allows scrolling. */
+            align-items: flex-start; 
+            padding: 2rem 1rem; /* Adjusted horizontal padding for small screens */
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Define the heart pulse animation */
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        .heart-pulse {
+            animation: pulse 1.5s infinite ease-in-out;
+            transition: transform 0.5s;
+        }
+
+        /* Style for the Confession Card */
+        .confession-card {
+            background-color: #ffffff;
+            /* Soft shadow for a floating effect */
+            box-shadow: 0 10px 30px rgba(255, 99, 132, 0.3), 0 0 15px rgba(255, 99, 132, 0.1);
+            max-width: 600px;
+            width: 100%;
+            padding: 2.5rem 2rem;
+            border-radius: 1.5rem;
+            border: 4px solid #ff6384; /* Soft pink border */
+            transition: height 1.5s ease-in-out, padding 0.5s; 
+            /* Added vertical margin to ensure scrolling clearance on tall content */
+            margin-top: 1.5rem;
+            margin-bottom: 3rem; 
+        }
+
+        /* Style for the main script font */
+        .script-font {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        /* Style for the revealed message container */
+        #confessionMessage {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 2s ease-in-out, opacity 1s ease-in;
+            text-align: center;
+        }
+
+        .revealed {
+            max-height: 2000px !important; 
+            opacity: 1 !important;
+            padding-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="confession-card">
+        <!-- Heart Icon & Title Section -->
+        <div class="flex flex-col items-center mb-6">
+            <svg class="w-16 h-16 text-red-500 heart-pulse" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path>
+            </svg>
+            <h1 class="script-font text-5xl md:text-6xl text-red-600 mt-4 mb-2">
+                <center>A Confidential Note</center>
+            </h1>
+            <p class="text-gray-500 text-lg">
+                This is just for you.
+            </p>
+        </div>
+
+        <!-- The Button to Reveal -->
+        <div class="text-center" id="openButtonContainer">
+            <button id="openButton"
+                class="px-8 py-3 bg-red-500 text-white font-bold rounded-full shadow-lg hover:bg-red-600 transition duration-300 ease-in-out transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-red-300">
+                Click Me!
+            </button>
+        </div>
+
+        <!-- The Confession Message (Initially Hidden) -->
+        <div id="confessionMessage" class="mt-4">
+            <p class="script-font text-3xl md:text-4xl text-red-700 leading-relaxed mb-4">
+                Hi Rowsie,
+            </p>
+            <p class="text-gray-700 text-xl leading-relaxed mb-6">
+                I hope you're doing well and staying safe tonight. I hope I didn't bother you. I just want to take a little bit of your time, to tell you something.
+            </p>
+            <p class="text-gray-700 text-xl leading-relaxed mb-8">
+                First, of course, thank you, kasi I met you, thank you kasi dumating ka sa buhay ko.
+            </p>
+            <p class="text-gray-700 text-xl leading-relaxed mb-8">
+                Hindi ko alam pano sasabihin sayo, pero everytime na kausap kita, kasama or anything na involve ka sa life ko, parang ang saya, parang ang gaan, "na para bang" wala akong problema sa buhay, at sa araw araw nating pag uusap hindi kona rin na malayan na hinahanap hanap na kita, and I don't know if nararamdaman mo, but I think nahuhulog na 'ko sa'yo, Rose.
+            </p>
+            <p class="text-gray-700 text-xl leading-relaxed mb-8">
+                Alam kong hindi ganun kadali magtiwala ulit para sayo dahil sa mga nangyari sa past, but I'm just saying this para i-clarify sayo yung nararamdaman ko, na hindi lang kalokohan lahat, at para malaman mong seryoso ako sa nararamdaman ko para sayo.
+            </p>
+            <p class="text-gray-700 text-xl leading-relaxed mb-8">
+                I'm not saying this to you para i-pressure ka, but I just want you to know na I'm willing to wait for you, I'm willing to pursue you, and handa akong patunayan sayo na sincere ako sa lahat ng sinasabi ko, gusto ko man sabihin lahat ng 'to sayo kagabi, pero wala akong lakas ng loob, but I can assure you na this isn't just a joke, I really like you, Rose, at handa akong gawin ang lahat para iparamdam sayo kung gaano kita kagusto.
+            </p>
+            <p class="text-gray-700 text-xl leading-relaxed mb-8">
+                Again, thank you sa time mo, and I hope that after reading this, sana hindi tayo maging awkward sa isa't isa. Thank you so much, Rowsie.
+            </p>
+            <p class="script-font text-3xl md:text-4xl text-red-700">
+                Your Kupal,
+            </p>
+            <p class="text-xl font-bold text-red-500 mt-2">
+                Kevs
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        const openButton = document.getElementById('openButton');
+        const confessionMessage = document.getElementById('confessionMessage');
+        const openButtonContainer = document.getElementById('openButtonContainer');
+        const confessionCard = document.querySelector('.confession-card'); 
+
+        // Function to reveal the message
+        function revealConfession() {
+            // Add the 'revealed' class to trigger the CSS transition
+            confessionMessage.classList.add('revealed');
+            
+            // Set a temporary fixed height for the card to initiate the smooth growth.
+            confessionCard.style.height = confessionCard.scrollHeight + 'px';
+            setTimeout(() => {
+                confessionCard.style.height = 'auto';
+            }, 50); 
+            
+            // Hide the button after the message starts to appear
+            setTimeout(() => {
+                openButtonContainer.style.display = 'none';
+            }, 500);
+
+            // Change the title to make it more personal once revealed
+            document.title = "A Confession of Love";
+        }
+
+        // Event listener for the button click
+        openButton.addEventListener('click', revealConfession);
+
+        window.onload = function() {
+            console.log("Page loaded and ready for confession!");
+        };
+    </script>
+</body>
+</html>
